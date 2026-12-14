@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-184715-F7C4-ProperMultiplesYieldInfiniteConstantFamilyRightFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4623dd03d42f90d90b9c9216be48db1a68ba04783e462b9909ddf581a0015311",
+      "source": {
+        "revision": "86025f6e48f1453cb17d3e9af533e941f49f7083",
+        "path": "README.md",
+        "sha256": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401",
+        "authors": [
+          "Fırat Ateş"
+        ],
+        "locator": "Page thirty-two, section seven, problem seven dot one, part a, the question about constant families. 第三十二页，第七节，问题七点一第一部分中关于常值族的提问。",
+        "prior_credit": "Fırat Ateş posed the question and reported computations for constant families with output maps that fail to preserve the right cosets. Fırat Ateş 提出此问，并报告了输出映射不保持右陪集的常值族的计算结果。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For $a,g\\in G$, define the positive word\n$$\nw_{a,g}=x_{Ha\\psi^{n-1}(g)}x_{Ha\\psi^{n-2}(g)}\\cdots x_{Ha\\psi(g)}x_{Hag}\n$$\nin the free group $F(X)$. Let $K_n$ be the quotient of $F(X)$ by the normal closure of all $w_{a,g}$ for $a,g\\in G$.\n\nUnder the stated hypotheses, must $K_n$ be infinite?",
+          "title": "Ateş’s question on infinite right factors for constant families",
+          "value": "The question asks whether imposing a proper multiple of the common output order as the power exponent forces the right factor to be infinite."
+        },
+        "zh": {
+          "statement": "对任意 $a,g\\in G$，在自由群 $F(X)$ 中定义正字\n$$\nw_{a,g}=x_{Ha\\psi^{n-1}(g)}x_{Ha\\psi^{n-2}(g)}\\cdots x_{Ha\\psi(g)}x_{Hag}\n$$\n令 $K_n$ 为 $F(X)$ 对这些正字的正规闭包取商得到的群。\n\n在上述假设下，$K_n$ 是否必为无限群？",
+          "title": "Ateş 关于常值族的右因子是否无限的提问",
+          "value": "此问考察把共同输出映射阶数的真倍数作为幂关系的指数，是否必使右因子成为无限群。"
+        }
+      }
+    }
+  }
 }
