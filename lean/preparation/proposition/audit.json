@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "H 可以是平凡子群、非正规子群或整个 G。最后一种取值因非陪集保持前提无法成立而没有有效实例。",
+      "clause": "group-and-subgroup",
+      "conclusion": "每个允许的群和子群共用同一个结论构造，商的正规性由后面的正规闭包提供。",
+      "definitions": "Group G 给出乘法、单位元和逆元。Subgroup G 给出这些运算下封闭的子群。",
+      "dependencies": "本条使用 Mathlib 的 Group、Subgroup 和 Lean 的全称量化。",
+      "hypotheses": "任意群和任意子群都可以代入这些绑定项。后续蕴含才施加指数和非陪集保持条件。",
+      "nonvacuity": "加法群 Z/3Z 和它的零子群能配合取负自同构和 n = 4 满足全部假设。",
+      "quantifiers": "G 及其群结构和 H 依次全称量化。H 的类型依赖于当前的 G。",
+      "scope_and_credit": "冻结 README 第 19 行首句及 Target 第 4 行对应 Ateş 第 2 页引言。 https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "H 正规时可以另行赋予状态集合商群结构。此处只需要集合，指数可无限。",
+      "clause": "right-coset-states",
+      "conclusion": "X 对应论文的右陪集符号集合，FreeGroup X 以这些状态为生成元。",
+      "definitions": "rightRel H 的等价关系由 ab⁻¹ ∈ H 给出，等价于 Ha = Hb。state a 取 a 的商类。",
+      "dependencies": "用 QuotientGroup.rightRel、Quotient 和 Quotient.mk 表示商类及其投影。",
+      "hypotheses": "若 Ha = Hb，则对任意 u 有 Hau = Hbu。以下关系字所用的 a * (ψ ^ i) g 因此与状态代表元的选择相容。",
+      "nonvacuity": "加法群 Z 的零子群给出无限多个状态，配合取负和 n = 4 满足其余前提。",
+      "quantifiers": "a 遍历 G。商类对所有代表元给出状态，每个右陪集恰有一个状态。",
+      "scope_and_credit": "冻结 README 第 19 行的第二句与 Target 第 9 至 10 行对应第 2 页的状态定义。 https://arxiv.org/pdf/2612.18299v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等自同构可满足本条的类型要求，后面的非陪集保持见证会排除它。",
+      "clause": "constant-automorphism",
+      "conclusion": "单个自同构参数实现原文的常值族。基态输出 κ 也就是 ψ。",
+      "definitions": "G ≃* G 是保乘的双射。其群幂给出 ψ 按复合的迭代，零次幂是恒等自同构。",
+      "dependencies": "用 MulEquiv 的保乘和可逆性以及由它到函数的强制转换。",
+      "hypotheses": "对任意 a、u、v，两处状态输出都是 ψ，故余循环式化为 ψ(uv) = ψ(u)ψ(v)，由乘法性给出。双射性来自自同构结构。反过来，常值的可容许双射族也因此给出一个自同构。",
+      "nonvacuity": "Z/3Z 上的取负保持加法且与恒等映射不同。把群运算改用乘法记号，便得到所需的非恒等乘法自同构。",
+      "quantifiers": "对每组 G、H 全称量化一个 ψ，所有状态以及关系字的每个指数位置都使用这一个 ψ。",
+      "scope_and_credit": "冻结 README 第 19 行后两句与 Target 第 4 行自同构参数相符。常值族的计算设定见 Ateş 推论 5.9。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=23 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 3 满足本条的下界。额外要求 d ≥ 2、d ∣ n 及 d ≠ n 后，该点没有可行实例。",
+      "clause": "exponent-lower-bound",
+      "conclusion": "此项完整保留问题 7.1(a) 首句的指数范围。",
+      "definitions": "冻结英文称 n 为整数。在 n 至少为三的范围，整数选择与自然数选择一一对应。",
+      "dependencies": "用自然数的顺序与自然数幂。下界同时确保 n 为正。",
+      "hypotheses": "下界与共同周期、不等阶和非陪集保持前提同时成立时才须证明商群无限。",
+      "nonvacuity": "取负自同构的阶为二，n = 4 是可满足完整假设的最小指数。",
+      "quantifiers": "n 作为自然数全称量化，随后用蕴含前提约束为 3 ≤ n。",
+      "scope_and_credit": "冻结 README 第 21 行与 Target 第 5 行逐字命中。原条件在 Ateş 第 32 页的 7.1(a) 首句。 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个 g 的轨道周期可真整除 d。每条关系字仍可按公共周期 d 分块。",
+      "clause": "common-period",
+      "conclusion": "从 n 正且 ψⁿ = 1 得 ψ 有有限阶 d 且 d ∣ n。于是按 d 个字母分块时，自同构迭代以 d 为周期。",
+      "definitions": "乘法自同构群的单位元是恒等映射。函数外延性把逐 g 的等式与自同构等式联系起来。",
+      "dependencies": "用自同构群的幂及元素阶整除任一使其幂为单位元的正指数。",
+      "hypotheses": "同一 ψ 用于每个状态。状态集至少含单位元所在右陪集，因此逐状态假设也能推出该等式。",
+      "nonvacuity": "在 Z/3Z 上取 ψ 为取负，则 n = 4 时 ψ⁴ 为恒等。",
+      "quantifiers": "给定 ψ 与 n，ψ 的 n 次幂等于恒等作为单一前提，等价于对全部状态要求 n 次输出迭代为恒等。",
+      "scope_and_credit": "冻结 README 第 21 行的等式与 Target 第 6 行一致。论文在推论 5.2 和问题 7.1(a) 使用逐状态条件。 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=23 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 2 已允许。等阶 k = 1 被排除，论文注 5.10 的等阶例子中有有限右因子。",
+      "clause": "proper-multiple",
+      "conclusion": "任意给定 a、g 的长度 n 关系字是相应长度 d 的逆序块的 k 次幂。对每个 i = jd + r，迭代在 g 上的值等于 ψʳ(g)。",
+      "definitions": "orderOf ψ 是乘法自同构群中 ψ 的元素阶。正周期 n 保证 d = orderOf ψ 是正数。",
+      "dependencies": "用 orderOf、正整数整除，以及 ψ 的幂的周期性。",
+      "hypotheses": "由 d ∣ n 得 n = kd。n 为正且 n ≠ d，故 k 至少为二。",
+      "nonvacuity": "阶二的取负配 n = 4 给出 k = 2。其共同周期和非陪集保持条件可在 Z/3Z 的零子群同时满足。",
+      "quantifiers": "对全称量化的 ψ 和 n，在已具备共同周期条件时另要求 n ≠ orderOf ψ。",
+      "scope_and_credit": "冻结 README 第 21 行末及 Target 第 7 行对应 Ateş 问句中的 “whenever n differs from the order of ψ”。 https://arxiv.org/pdf/2612.18299v1#page=23 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "g = 1 时 ψ(1) = 1，不能作见证。H = G 时只有一个字母，由关系得到循环群 Cₙ，说明单状态边界不能推断无限性。",
+      "clause": "nonpreservation-witness",
+      "conclusion": "见证给出不同状态 Hψ(g) 和 Hg，可分别赋给不同的仿射常数。见证也排除 ψ 为恒等，因此 d 至少为二。",
+      "definitions": "右陪集 Hg 等于所有 h g 组成的集合，其中 h ∈ H。右乘 g⁻¹ 给出 ψ(g) ∈ Hg 当且仅当 ψ(g)g⁻¹ ∈ H。",
+      "dependencies": "用右陪集的成员判据、群的逆元消去和两陪集相等的判据。",
+      "hypotheses": "常值族的基态输出 κ 等于 ψ。第七节首段所说的陪集保持情形之外，在此就是这个存在条件。",
+      "nonvacuity": "在 Z/3Z 取 H = {0}、ψ(g) = −g。g = 1 的差为 −2，在该群中非零。",
+      "quantifiers": "前提只要求存在一个 g ∈ G 使 ψ(g) 落在 Hg 之外。它正好是否定基态输出对每个 g 保持 Hg。",
+      "scope_and_credit": "冻结 README 第 21 行首句及 Target 第 8 行对应引理 4.2(a) 与第七节开头的取域。 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 g = 1 时所有迭代值都是 1，得到每个状态的 x_Haⁿ。不同参数产生同一个字时，集合只记一次。",
+      "clause": "all-descending-relator-words",
+      "conclusion": "生成的 relators 集合正是原文的 Wₙ。逆序保留了非交换自由群中所要求的因子顺序，正规闭包会包含所有这些字及其共轭。",
+      "definitions": "List.range n 为从 0 到 n−1 的索引列表。逆序后依次送入 FreeGroup.of，列表积按此顺序相乘。i = 0 的项是 x_Hag。",
+      "dependencies": "用自然数幂作用于输入的函数转换、Quotient.mk、List.range、List.reverse、List.map、List.prod 和 FreeGroup.of。",
+      "hypotheses": "由所有状态输出同一 ψ，推论 5.2 中在 x_Ha 的 i 次输出简化为 ψⁱ(g)。集合中的两个代表元参数无额外限制。",
+      "nonvacuity": "在 Z/3Z、H = {0}、ψ 取负、n = 4 的例子，a = 0 且 g = 1 给出依次为 x₂、x₁、x₂、x₁ 的字。",
+      "quantifiers": "对每个候选 w，集合成员条件要求存在 a 和 g 使 w 等于所写的积。这正好收录所有 a、g 带来的字。",
+      "scope_and_credit": "冻结 README 第 5 至 9 行首句及 Target 第 11 至 14 行逐字命中，来自 Ateş 推论 5.2 第 18 至 19 页。 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 2 时 ζᵈ = −1，仿射平方已经是恒等。构造只需要两个不同状态，有限或无限的其余状态都可取常数 0。证明同样涵盖某些关系字只有一个不同字母的情形。",
+      "clause": "infinite-quotient",
+      "conclusion": "每个长度 d 的字映到 z ↦ ζᵈz + b。ζᵈ 的阶为 k，且它的前 k 个幂之和为零。因此该映像的 k 次幂为恒等，所有关系字都在核中，核的正规性使同态经 Kₙ 分解。所选两生成元的乘积 xy⁻¹ 映为平移 z ↦ z + 1，其所有自然数次幂在 0 处取互异整数值，所以 xy⁻¹ 在 Kₙ 有无限阶，Kₙ 无限。",
+      "definitions": "Subgroup.normalClosure relators 是包含所有关系字的最小正规子群。其商就是 Kₙ。",
+      "dependencies": "陈述使用 FreeGroup、正规闭包、商群及 Infinite。书面证明使用自由群和正规商的泛性质、复数本原单位根与几何级数。",
+      "hypotheses": "写 n = kd 且 k ≥ 2，取复数中的本原 n 次单位根 ζ。给两个相异状态分别取常数 1 和 0，其余可取 0。把每个生成元 x 送到仿射变换 Tₓ(z) = ζz + cₓ。",
+      "nonvacuity": "在上述 Z/3Z、n = 4 实例中可取 ζ 为虚数单位，对两个见证状态用常数 1 和 0，得到无限阶平移的具体例子。",
+      "quantifiers": "Infinite 施加于每组满足所有前提的具体商群，断言其底层类型无限。",
+      "scope_and_credit": "冻结 README 第 9 行末句及第 11 行与 Target 第 15 行逐字命中。Ateş 提供右因子表示和问题。仿射论证取自随附实施证据中注明的独立书面推导，本次按周期分块、商群分解和无限阶逐步复核。 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee8cc7b8266988c05461daf51c8958b60ae698c2b8765b770d54f3b044b5c79d",
+  "repository": "lean4human/L4H-20261214-184715-F7C4-ProperMultiplesYieldInfiniteConstantFamilyRightFactors",
+  "reviewer_operation": "site-review-O8bjI2v0k8Sd4ESmgBTzROC0Gf9ovpfTOiaMGiExxns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261214-184715-F7C4-ProperMultiplesYieldInfiniteConstantFamilyRightFactors 的审核坐标为修订 1、提交 86025f6e48f1453cb17d3e9af533e941f49f7083。审核回执的正文与独立坐标文件一致，管理详情的题号、仓库和登记修订与冻结坐标相符。冻结 README 的标题、来源、题干和假设逐字匹配实施请求及管理详情。两种语言的登记正文与实施请求一致，登记额外加入学科元数据。冻结 Target、实施目录的 Target，以及两份 JSON 解码的 Lean 文本逐字节一致，含末尾换行。其 SHA-256 与冻结坐标相符。原 PDF 的 SHA-256 与身份记录相符，所给四件上游文件的 SHA-256 和 Git blob 摘要均相符。\n\n第 32 页第七节首段写道 “Theorems A and B determine the group in the case κ(g) ∈ Hg completely. Two questions remain open outside this case.” 问题 7.1(a) 先指定每个状态的 n 次迭代为恒等且 n 至少为三，随后独立问常值族在 n 异于 ψ 的阶时 Kₙ 是否必无限。引言式 (1) 给出右陪集状态和余循环。引理 4.2(a) 的陪集保持条件是对每个 g 都有 κ(g) ∈ Hg，取其否定并代入 κ = ψ 得冻结版的存在见证。推论 5.2 给出全部关系字与正规商群，注 5.10 给出常值族的计算背景。子问范围也与紧邻的一般有限性判据及三角表示问句有别。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19 https://arxiv.org/pdf/2612.18299v1#page=23 https://arxiv.org/pdf/2612.18299v1#page=32 https://arxiv.org/pdf/2612.18299v1#page=33\n\n冻结目标沿用引言和推论 5.2 的任意群。问题 7.1(a) 上句还引用命题 5.8 的 W 来谈有限性。若 G 有限，则由 Mₙ 的两个分解得 |Mₙ| = |G|·|Kₙ| = n·|W|，从而 W 与 Kₙ 的有限性等价。若 G 无限，前一分解已给出 Mₙ 无限，后一分解只推出 W 无限。原文所问的对象明写 Kₙ，冻结目标直接用推论 5.2 的 Kₙ，书面论证也覆盖无限 G。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19 https://arxiv.org/pdf/2612.18299v1#page=22 https://arxiv.org/pdf/2612.18299v1#page=32\n\nPDF 首页及作者元数据、README、登记作者与实施件均署名 Fırat Ateş。首条参考记录将开放状态固定在 2026 年 12 月 11 日的第一版。其余四条依次定位引言、引理 4.2、推论 5.2 和注 5.10。注 5.10 报告在所考察的群和指数中，有限右因子仅出现在指数等于 ψ 的阶时，且等阶情形还受 H 和 ψ(H) 的位置影响。这是作者报告的计算观察。实施目录的 evidence.json 将一般性的仿射变换推导标为当时独立写出的论证，本次复核见逐条审计的最后一项。固定 Trureturing 声明 problem7_3 从异陪集共轭前提推出正规核成员关系和基态陪集保持，对应该论文第 33 页问题 7.3。所审固定材料中，这个子问的书面推导已有记录，尚无对应的固定 Lean 解答。 https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=23 https://arxiv.org/pdf/2612.18299v1#page=32 https://arxiv.org/pdf/2612.18299v1#page=33 https://github.com/the-omega-institute/trureturing/blob/b0a0922e8f7ac7633accb1c3c1a2d423ed538588/D5/S3/FiniteGroups/CosetActions/AtesProblem73.lean#L42\n\n实际受理格式以指定的第 7.3 题证据文件为对照。该文件记载 Daugherty 猜想 6.2 样例的 HTTP 200、submitted 状态和披露回执的请求摘要核对。本件沿用其中的双语纯文本 reading、逐字片段、review_scope、supported 和 matches。业务正文与固定的来源审核 JSON schema 及 ProblemReviewInput 的字段契约核对，顶层 agentDisclosure 沿用样例的参与披露结构。",
+  "source_digest": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401",
+  "target_id": "proposition"
+}
