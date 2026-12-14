@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a group and $H\\le G$ a subgroup.",
+      "id": "group-and-subgroup",
+      "lean_fragment": "  ∀ (G : Type*) [Group G] (H : Subgroup G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $X=\\{x_{Ha}\\mid a\\in G\\}$, with one state for each distinct right coset $Ha$.",
+      "id": "right-coset-states",
+      "lean_fragment": "    let X := Quotient (QuotientGroup.rightRel H)\n    let state : G → X := Quotient.mk (QuotientGroup.rightRel H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\psi\\in\\operatorname{Aut}(G)$ and give every state the same output map $\\theta_x=\\psi$. This family satisfies the cocycle rule $\\theta_{x_{Ha}}(uv)=\\theta_{x_{Ha}}(u)\\theta_{x_{Hau}}(v)$ for all $a,u,v\\in G$.",
+      "id": "constant-automorphism",
+      "lean_fragment": "(ψ : G ≃* G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge 3$ be an integer",
+      "id": "exponent-lower-bound",
+      "lean_fragment": "    3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\psi^n=\\mathrm{id}_G$",
+      "id": "common-period",
+      "lean_fragment": "    ψ ^ n = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\ne\\operatorname{ord}(\\psi)$.",
+      "id": "proper-multiple",
+      "lean_fragment": "    n ≠ orderOf ψ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\psi(g)\\notin Hg$ for at least one $g\\in G$.",
+      "id": "nonpreservation-witness",
+      "lean_fragment": "    (∃ g : G, ψ g * g⁻¹ ∉ H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $a,g\\in G$, define the positive word\n$$\nw_{a,g}=x_{Ha\\psi^{n-1}(g)}x_{Ha\\psi^{n-2}(g)}\\cdots x_{Ha\\psi(g)}x_{Hag}\n$$\nin the free group $F(X)$.",
+      "id": "all-descending-relator-words",
+      "lean_fragment": "    let relators : Set (FreeGroup X) :=\n      {w | ∃ a g : G,\n        w = ((List.range n).reverse.map\n          (fun i => FreeGroup.of (state (a * (ψ ^ i) g)))).prod}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $K_n$ be the quotient of $F(X)$ by the normal closure of all $w_{a,g}$ for $a,g\\in G$.\n\nUnder the stated hypotheses, must $K_n$ be infinite?",
+      "id": "infinite-quotient",
+      "lean_fragment": "    Infinite (FreeGroup X ⧸ Subgroup.normalClosure relators)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86025f6e48f1453cb17d3e9af533e941f49f7083",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states the common automorphism and its period conditions, constructs the right factor from all the prescribed words on right cosets, and asks whether that quotient group is infinite.",
+      "credit": "Fırat Ateş posed this question and reported Todd–Coxeter computations for examples of constant families whose output does not preserve the right cosets.",
+      "motivation": "Imposing a common power relation on the coset generators changes the right factor of the Zappa–Szép product. Ateş asks whether a proper multiple of the common output order always makes that factor infinite when the output moves an element outside its right coset.",
+      "statement": "For $a,g\\in G$, define the positive word\n$$\nw_{a,g}=x_{Ha\\psi^{n-1}(g)}x_{Ha\\psi^{n-2}(g)}\\cdots x_{Ha\\psi(g)}x_{Hag}\n$$\nin the free group $F(X)$. Let $K_n$ be the quotient of $F(X)$ by the normal closure of all $w_{a,g}$ for $a,g\\in G$.\n\nUnder the stated hypotheses, must $K_n$ be infinite?",
+      "title": "Ateş’s question on infinite right factors for constant families"
+    },
+    "zh": {
+      "contribution": "登记命题明确共同自同构及其周期条件，在右陪集生成的自由群中用题设的全部关系字构造右因子，并询问所得商群是否无限。",
+      "credit": "Fırat Ateş 提出了这一问题，并报告了输出映射不保持右陪集的常值族实例的 Todd–Coxeter 计算。",
+      "motivation": "对陪集生成元施加同一个幂关系会改变 Zappa–Szép 积的右因子。Ateş 问，当共同输出把某个元素移出其右陪集时，若关系的指数是该输出阶数的真倍数，右因子是否必为无限群。",
+      "statement": "对任意 $a,g\\in G$，在自由群 $F(X)$ 中定义正字\n$$\nw_{a,g}=x_{Ha\\psi^{n-1}(g)}x_{Ha\\psi^{n-2}(g)}\\cdots x_{Ha\\psi(g)}x_{Hag}\n$$\n令 $K_n$ 为 $F(X)$ 对这些正字的正规闭包取商得到的群。\n\n在上述假设下，$K_n$ 是否必为无限群？",
+      "title": "Ateş 关于常值族的右因子是否无限的提问"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-184715-F7C4-ProperMultiplesYieldInfiniteConstantFamilyRightFactors",
+  "review_scope": {
+    "boundary_cases": "非陪集保持见证排除 ψ 为恒等，故 d 为 ψ 的有限阶时 d 至少为二。d 整除 n 且 n 异于 d，故只有满足 n = kd 且 k 至少为二的取值可行。边界 n = 3 无可行例，n = 4、d = 2 可行。H = G 时见证不存在。",
+    "correspondence": {
+      "conclusion": "在上述前提下，右因子 Kₙ 的底层集合是无限集。冻结 Lean 命题对该商群断言 Infinite。 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "correspondence": "右陪集成员关系 ψ(g) ∈ Hg 等价于 ψ(g)g⁻¹ ∈ H，因此 README 的见证和 Lean 的存在量词等价。List.range n 的逆序依次给出 n−1 到 0，指数零项是 Hag。所有 a 和 g 都参加生成正规闭包，表示的群即为推论 5.2 中的 Kₙ。 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19",
+      "definitions": "论文以右陪集 Ha 为状态。常值族在每个状态共用自同构 ψ。推论 5.2 以从 n−1 到 0 的自同构迭代构成正字，并以这些字的正规闭包定义右因子 Kₙ。Lean 分别使用右陪集商、乘法自同构、逆序列表积和正规闭包的商群。 https://arxiv.org/pdf/2612.18299v1#page=2 https://arxiv.org/pdf/2612.18299v1#page=18 https://arxiv.org/pdf/2612.18299v1#page=19 https://arxiv.org/pdf/2612.18299v1#page=23",
+      "hypotheses": "对任意群 G、子群 H、乘法自同构 ψ 和自然数 n，要求 n 至少为三，ψ 的 n 次幂为恒等，n 异于 ψ 的阶，且基态输出破坏至少一个右陪集。第七节开头给出非陪集保持范围，同一题的上句给出迭代条件。常值性使逐状态的迭代条件化为一个等式。 https://arxiv.org/pdf/2612.18299v1#page=8 https://arxiv.org/pdf/2612.18299v1#page=32",
+      "reviewer": "site-review-O8bjI2v0k8Sd4ESmgBTzROC0Gf9ovpfTOiaMGiExxns",
+      "scope": "逐字证据来自冻结 README 第 5 至 21 行与冻结 Target 第 4 至 15 行。此件对应问题 7.1(a) 关于常值族的问句。该项另含一般有限性判据与长度三的表示问题。第 7.3 题另问陪集保持和正规核条件。审核涵盖固定材料所载的书面解答及归功，Lean 目标按源码静态核对。 https://arxiv.org/pdf/2612.18299v1#page=32 https://arxiv.org/pdf/2612.18299v1#page=33",
+      "source_statement": "Fırat Ateş，《Relations among coset generators in Zappa–Szép products》，arXiv 第一版，2026 年 12 月 11 日，印刷页与 PDF 页均为第 32 页。第七节问题 7.1(a) 的常值族问句为 “Is Kₙ infinite for constant families whenever n differs from the order of ψ?”。冻结 README 第 15 行指向该独立问句。 https://arxiv.org/pdf/2612.18299v1#page=1 https://arxiv.org/pdf/2612.18299v1#page=32"
+    },
+    "dependencies": "冻结文件导入 Mathlib。陈述使用 MulEquiv、orderOf、QuotientGroup.rightRel、FreeGroup、List.range、Subgroup.normalClosure、商群和 Infinite。配套材料的仿射变换推导给出书面答案，所附实施件对该答案记录的固定 Lean 解答状态为缺失。",
+    "domains": "G 任意，H 可非正规，右陪集集合可以有限或无限。ψ 是 G 到自身的乘法自同构。原问中的整数 n 在下界三约束下与 Lean 自然数参数同域。正字取自由群上的有限乘积，允许同一字母重复。",
+    "nonvacuity": "取加法群 Z/3Z、H 为零子群、ψ 为取负、n = 4，元素 1 见证陪集改变。将群换成加法群 Z，同样的选择给出无限群及无限多个状态的实例。",
+    "preparer": "site-publication-86025f6e48f1453cb17d3e9af533e941f49f7083",
+    "reviewer": "site-review-O8bjI2v0k8Sd4ESmgBTzROC0Gf9ovpfTOiaMGiExxns",
+    "source_sha256": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401",
+    "target_digest": "4623dd03d42f90d90b9c9216be48db1a68ba04783e462b9909ddf581a0015311"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fırat Ateş"
+    ],
+    "locator": "Page thirty-two, section seven, problem seven dot one, part a, the question about constant families. 第三十二页，第七节，问题七点一第一部分中关于常值族的提问。",
+    "path": "README.md",
+    "prior_credit": "Fırat Ateş posed the question and reported computations for constant families with output maps that fail to preserve the right cosets. Fırat Ateş 提出此问，并报告了输出映射不保持右陪集的常值族的计算结果。",
+    "revision": "86025f6e48f1453cb17d3e9af533e941f49f7083",
+    "sha256": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401"
+  },
+  "source_digest": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401",
+  "sources": {
+    "README.md": {
+      "sha256": "425a67f821daeaf0c49a773df81350663891693e405383c0528fb7a90876d401"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G] (H : Subgroup G) (ψ : G ≃* G) (n : ℕ),\n    3 ≤ n →\n    ψ ^ n = 1 →\n    n ≠ orderOf ψ →\n    (∃ g : G, ψ g * g⁻¹ ∉ H) →\n    let X := Quotient (QuotientGroup.rightRel H)\n    let state : G → X := Quotient.mk (QuotientGroup.rightRel H)\n    let relators : Set (FreeGroup X) :=\n      {w | ∃ a g : G,\n        w = ((List.range n).reverse.map\n          (fun i => FreeGroup.of (state (a * (ψ ^ i) g)))).prod}\n    Infinite (FreeGroup X ⧸ Subgroup.normalClosure relators)\n",
+    "state": "preparing",
+    "target_digest": "4623dd03d42f90d90b9c9216be48db1a68ba04783e462b9909ddf581a0015311"
+  },
+  "target_id": "proposition"
+}
